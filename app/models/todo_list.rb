@@ -28,6 +28,8 @@ class TodoList < ApplicationRecord
 
   private
 
+  # for this you could add a DB level validation, ensuring a duplicate default record couldn't be created
+
     def default_uniqueness
       errors.add(:default, 'already exists') if default? && user.todo_lists.default.exists?
     end

@@ -51,16 +51,20 @@ class Todo < ApplicationRecord
     completed_at.nil?
   end
 
+  # this seems unnecessary since you can just call what is within the method instead
   def completed?
     !incomplete?
   end
 
   def status
+    # could potentially use a ternary to reduce lines of code
     return 'completed' if completed?
     return 'overdue' if overdue?
 
     'incomplete'
   end
+
+  # all of the completed and complete method names are repetitive and difficult to read
 
   def complete
     self.completed_at = Time.current unless completed?

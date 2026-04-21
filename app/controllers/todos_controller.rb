@@ -7,11 +7,14 @@ class TodosController < ApplicationController
   before_action :set_todos
   before_action :set_todo, except: [:index, :create]
 
+  # this feels awkward as well
   rescue_from ActiveRecord::RecordNotFound do |not_found|
     key = not_found.model == 'TodoList' ? :todo_list : :todo
 
     render_json(404, key => { id: not_found.id, message: 'not found' })
   end
+
+  # Controller actions are not DRY. Could be moved into a single method for the conditional since most are returning the same thing
 
   def index
     todos = @todos.filter_by_status(params).order_by(params).map(&:serialize_as_json)

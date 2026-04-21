@@ -4,6 +4,7 @@ class UsersController < ApplicationController
   def create
     user_params = params.require(:user).permit(:name, :email, :password, :password_confirmation)
 
+    # this could be done outside of the controller - model or helper?
     password = user_params[:password].to_s.strip
     password_confirmation = user_params[:password_confirmation].to_s.strip
 

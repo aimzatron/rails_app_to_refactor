@@ -1,11 +1,13 @@
 # frozen_string_literal: true
 
 class TodoListsController < ApplicationController
+  # move this to the application controller if all of the controller actions require auth and then you can 
   before_action :authenticate_user
 
   before_action :set_todo_lists
   before_action :set_todo_list, except: [:index, :create]
 
+  #this rescue doesn't seem idiomatic, should be placed within a controller action
   rescue_from ActiveRecord::RecordNotFound do |not_found|
     render_json(404, todo_list: { id: not_found.id, message: 'not found' })
   end
@@ -17,6 +19,8 @@ class TodoListsController < ApplicationController
   end
 
   def create
+
+    # Repetitive conditional in all controller actions could be moved into a single method depending on the action
     todo_list = @todo_lists.create(todo_list_params)
 
     if todo_list.valid?
